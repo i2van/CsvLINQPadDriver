@@ -1,6 +1,6 @@
 @echo off
 
-set version=8.17.0
+set version=8.18.0
 set fileName=CsvLINQPadDriver.%version%
 set ext=lpx
 set ext6=%ext%6
