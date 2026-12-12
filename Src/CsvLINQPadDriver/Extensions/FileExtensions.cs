@@ -280,7 +280,7 @@ internal static partial class FileExtensions
                         }
                     }
 
-                    throw new InvalidOperationException("Unexpected error occurred");
+                    throw new InvalidOperationException("An unexpected error occurred");
                 }
             }
         }
@@ -300,7 +300,7 @@ internal static partial class FileExtensions
 
         try
         {
-            // Get most used char from separators as separator.
+            // Get the most used char from the separators as the separator.
             csvSeparator = GetHeaderChars()
                 .Where(defaultCsvSeparators.Contains)
                 .GroupBy(static ch => ch)
@@ -346,7 +346,7 @@ internal static partial class FileExtensions
         bool allowSkipLeadingRows,
         int skipLeadingRowsCount)
     {
-        var header = $"{fileName} is not valid CSV file:";
+        var header = $"{fileName} is not a valid CSV file:";
 
         try
         {
@@ -369,7 +369,7 @@ internal static partial class FileExtensions
 
             if (!csvParser.Read())
             {
-                $"{header} could not get CSV header".WriteToLog(debugInfo);
+                $"{header} could not get the CSV header".WriteToLog(debugInfo);
 
                 return false;
             }
@@ -386,7 +386,7 @@ internal static partial class FileExtensions
 
             if (!csvParser.Read())
             {
-                $"{header} CSV has header but has no data".WriteToLog(debugInfo);
+                $"{header} CSV has a header but has no data".WriteToLog(debugInfo);
 
                 return false;
             }
@@ -396,7 +396,7 @@ internal static partial class FileExtensions
             // Column count differs.
             if (headerRow!.Length != dataRow!.Length)
             {
-                $"{header} CSV header column count does not match data column count".WriteToLog(debugInfo);
+                $"{header} the CSV header column count does not match the data column count".WriteToLog(debugInfo);
 
                 return false;
             }
@@ -416,7 +416,7 @@ internal static partial class FileExtensions
         }
         catch(Exception exception) when (exception.CanBeHandled())
         {
-            $"{header} failed with exception".WriteToLog(debugInfo, exception);
+            $"{header} failed with an exception".WriteToLog(debugInfo, exception);
 
             return false;
         }
@@ -531,7 +531,7 @@ internal static partial class FileExtensions
         var quote     = quoteChar ?? defaultQuoteChar;
         var escape    = mode == CsvMode.Escape ? escapeChar ?? defaultEscapeChar : CsvReaderOptions.Default.Escape;
 
-        // Separator within whitespace characters is trimmed inside quotes only, outside quotes it still separates fields.
+        // A separator among the whitespace characters is trimmed inside quotes only; outside quotes, it still separates fields.
         var trimSeparator = whitespaceTrimOptions is WhitespaceTrimOptions.AllIncludingSeparator or WhitespaceTrimOptions.InsideQuotesIncludingSeparator;
 
         var csvReaderOptions = new CsvReaderOptions
@@ -600,7 +600,7 @@ internal static partial class FileExtensions
 
             while (skipLeadingRowsCount-- > 0 && csvParser.Read())
             {
-                // Skip row.
+                // Skip the row.
             }
         }
     }

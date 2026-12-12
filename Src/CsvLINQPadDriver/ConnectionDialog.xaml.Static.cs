@@ -69,7 +69,7 @@ internal partial class ConnectionDialog
 
     public static readonly RoutedUICommandEx PasteFoldersWithSubfoldersCommand = new()
     {
-        Text             = "_Paste (append ** active file type mask to folders)",
+        Text             = "_Paste (append the ** active file type mask to folders)",
         InputGestureText = "Ctrl+Alt+V"
     };
 
@@ -77,7 +77,7 @@ internal partial class ConnectionDialog
 
     public static readonly RoutedUICommandEx PasteFromClipboardFoldersAndProceedCommand = new()
     {
-        Text             = "Clear, paste (append * active file type mask to folders) a_nd proceed",
+        Text             = "Clear, paste (append the * active file type mask to folders) a_nd proceed",
         InputGestureText = "Ctrl+Shift+V"
     };
 
@@ -85,7 +85,7 @@ internal partial class ConnectionDialog
 
     public static readonly RoutedUICommandEx PasteFromClipboardFoldersWithSubfoldersAndProceedCommand = new()
     {
-        Text             = "Clear, paste (append ** active file type mask to folders) a_nd proceed",
+        Text             = "Clear, paste (append the ** active file type mask to folders) a_nd proceed",
         InputGestureText = "Ctrl+Shift+Alt+V"
     };
 
@@ -110,7 +110,7 @@ internal partial class ConnectionDialog
     {
         Text             = "_Browse",
         InputGestureText = "Ctrl+F",
-        ToolTip          = $"Browse file or folder at the current line ({{0}}) or any line ({CtrlLeftClickCommand.InputGestureText})"
+        ToolTip          = $"Browse the file or folder on the current line ({{0}}) or any line ({CtrlLeftClickCommand.InputGestureText})"
     };
 
     public static readonly KeyGesture BrowseCommandKeyGesture = BrowseCommand.InputGestureAsKeyGesture;

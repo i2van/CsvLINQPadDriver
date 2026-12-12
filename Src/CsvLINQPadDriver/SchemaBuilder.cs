@@ -49,7 +49,7 @@ internal static class SchemaBuilder
         {
             schema.Insert(index++, new ExplorerItem("Data context source code", ExplorerItemKind.Schema, ExplorerIcon.Schema)
             {
-                ToolTipText = "Drag&drop context source code to text window",
+                ToolTipText = "Drag and drop context source code into the text window",
                 DragText = code
             });
         }
@@ -60,7 +60,7 @@ internal static class SchemaBuilder
             var fileOrFolder = $"{exceptions.Pluralize("file")} or {exceptions.Pluralize("folder")}";
             schema.Insert(index++, new ExplorerItem($"{exceptions.Count} {fileOrFolder} {exceptions.Pluralize("was", "were")} not processed", errorExplorerItemKind, errorExplorerIcon)
             {
-                ToolTipText = $"Drag&drop {fileOrFolder} processing {exceptions.Pluralize("error")} to text window",
+                ToolTipText = $"Drag and drop {fileOrFolder} processing {exceptions.Pluralize("error")} into the text window",
                 DragText = exceptions.Select(static exception => exception.Message).JoinNewLine()
             });
         }
@@ -69,7 +69,7 @@ internal static class SchemaBuilder
         {
             schema.Insert(0, new ExplorerItem("Data context compilation failed", errorExplorerItemKind, errorExplorerIcon)
             {
-                ToolTipText = "Drag&drop data context compilation errors to text window",
+                ToolTipText = "Drag and drop data context compilation errors into the text window",
                 DragText = compileErrors.JoinNewLine()
             });
         }
@@ -102,12 +102,12 @@ internal static class SchemaBuilder
                 var filePaths = new HashSet<string>(codeNames);
                 var similarFilesCount = codeNames.Count;
 
-                schema.Insert(index++, new ExplorerItem($"{codeNames[0]} similar files joined data ({similarFilesCount}/{csvDatabase.Files.Count} files {similarFilesSize})", ExplorerItemKind.QueryableObject, ExplorerIcon.View)
+                schema.Insert(index++, new ExplorerItem($"{codeNames[0]} joined data from similar files ({similarFilesCount}/{csvDatabase.Files.Count} files {similarFilesSize})", ExplorerItemKind.QueryableObject, ExplorerIcon.View)
                 {
                     Children = schema.Where(IsSimilarFile).ToList(),
                     IsEnumerable = true,
                     ToolTipText =
-                        $"Drag&drop {similarFilesCount} similar files joined data to text window".JoinNewLine(
+                        $"Drag and drop joined data from {similarFilesCount} similar files into the text window".JoinNewLine(
                             string.Empty,
                             $"{string.Join(Environment.NewLine, similarFilesCount <= 4 ? codeNames : codeNames.Take(2).Append("...").Concat(codeNames.Skip(similarFilesCount - 1)))}"),
                     DragText = $@"new []

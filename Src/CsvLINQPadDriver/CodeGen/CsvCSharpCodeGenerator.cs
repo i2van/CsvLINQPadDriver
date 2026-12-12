@@ -77,7 +77,7 @@ internal sealed class CsvCSharpCodeGenerator
 
         public {_contextTypeName}()
         {{
-            // Init tables data{string.Join(string.Empty, csvTables.Select(table => (Table: table, ClassName: GetClassName(table))).Select(context => $@"
+            // Init table data{string.Join(string.Empty, csvTables.Select(table => (Table: table, ClassName: GetClassName(table))).Select(context => $@"
             this.{context.Table.CodeName} = {typeof(CsvTableFactory).GetCodeTypeClassName()}.CreateTable<{context.ClassName}>(
                 {ParamName("isStringInternEnabled")}{GetBoolConst(isStringInternEnabled)},
                 {ParamName("internStringComparer")}{GetNullableValue(isStringInternEnabled && _properties.UseStringComparerForStringIntern, () => GetStringComparer(_properties.StringComparison))},

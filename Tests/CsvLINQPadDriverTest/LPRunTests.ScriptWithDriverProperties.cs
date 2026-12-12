@@ -104,7 +104,7 @@ public sealed partial class LPRunTests
                         driverProperties,
                         driverProperties.UseRecordType ? "USE_RECORD_TYPE" : null)));
 
-            // Single driver properties.
+            // A single set of driver properties.
             yield return new[] { "Extensions", "ExtensionsSafe", "SimilarFilesRelations" }
                 .Select(linqFile => new ScriptWithDriverPropertiesTestData(
                     linqFile,
@@ -177,7 +177,7 @@ public sealed partial class LPRunTests
                         useSingleClassForSameFiles: useSingleClassForSameFiles,
                         renameTable: true)));
 
-            // Trim spaces, including separator inside quotes: https://github.com/i2van/CsvLINQPadDriver/issues/9
+            // Trim spaces, including the separator inside quotes: https://github.com/i2van/CsvLINQPadDriver/issues/9
             yield return new (WhitespaceTrimOptions? WhitespaceTrimOptions, string Quoted, string Unquoted)[]
                 {
                     (null,                                                 @"\t b \t", " c "),

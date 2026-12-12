@@ -13,9 +13,9 @@ public enum WhitespaceTrimOptions
     [Description("Inside quotes around fields")]
     InsideQuotes,
 
-    [Description("Around fields and inside quotes around fields including separator")]
+    [Description("Around fields and inside quotes around fields, including the separator")]
     AllIncludingSeparator,
 
-    [Description("Inside quotes around fields including separator")]
+    [Description("Inside quotes around fields, including the separator")]
     InsideQuotesIncludingSeparator
 }

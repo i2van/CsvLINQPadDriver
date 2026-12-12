@@ -345,7 +345,7 @@
                             HorizontalScrollBarVisibility="Auto"
                             VerticalScrollBarVisibility="Auto"
                             Text="{Binding Files, UpdateSourceTrigger=PropertyChanged}"
-                            ToolTip="Drag&amp;drop (Ctrl adds files, Alt toggles * and ** masks)"
+                            ToolTip="Drag and drop (Ctrl adds files; Alt toggles the * and ** masks)"
                             AllowDrop="True"
                             PreviewDragEnter="FilesTextBox_DragEnter"
                             PreviewDragOver="FilesTextBox_DragEnter"
@@ -390,7 +390,7 @@
                                     <Separator/>
                                     <MenuItem Command="ApplicationCommands.Cut" Header="Cu_t"/>
                                     <MenuItem Command="ApplicationCommands.Copy" Header="_Copy"/>
-                                    <MenuItem Command="ApplicationCommands.Paste" Header="_Paste (append * active file type mask to folders)"/>
+                                    <MenuItem Command="ApplicationCommands.Paste" Header="_Paste (append the * active file type mask to folders)"/>
                                     <MenuItem Style="{StaticResource CommandMenuItem}" Command="{x:Static this:ConnectionDialog.PasteFoldersWithSubfoldersCommand}"/>
                                     <MenuItem Style="{StaticResource CommandMenuItem}" Command="{x:Static this:ConnectionDialog.DeleteCommand}"/>
                                     <Separator/>
@@ -424,7 +424,7 @@
                     <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2"
                         Name="FilesOrderByComboBox"
                         Style="{StaticResource GroupComboBoxStyle}"
-                        ToolTip="Files sort order. Affects similar files order"
+                        ToolTip="File sort order. Affects the order of similar files"
                         SelectedValue="{Binding FilesOrderBy}"
                         ItemsSource="{Binding Source={StaticResource FilesOrderByData}}"/>
 
@@ -432,7 +432,7 @@
                     <ComboBox Grid.Row="3" Grid.Column="1"
                         Name="NoBomEncodingComboBox"
                         Style="{StaticResource GroupComboBoxStyle}"
-                        ToolTip="Encoding to use if file encoding could not be detected"
+                        ToolTip="Encoding to use if the file encoding could not be detected"
                         SelectedValue="{Binding NoBomEncoding}"
                         ItemsSource="{Binding Source={StaticResource NoBomEncodingData}}"/>
                     <TextBlock Grid.Row="3" Grid.Column="2" Padding="5 5 0 0">
@@ -445,7 +445,7 @@
                         <!-- ReSharper disable once MarkupAttributeTypo -->
                         <CheckBox IsChecked="{Binding AutoDetectEncoding}" Content="Auto-detect file encodin_gs" ToolTip="Try to detect file encodings"/>
                         <CheckBox IsChecked="{Binding ValidateFilePaths}" Content="_Validate file paths" ToolTip="Check if file paths are valid" Name="ValidateFilePathsCheckBox" Tag="{x:Static this:ConnectionDialog.ConfirmUncheck}"/>
-                        <CheckBox IsChecked="{Binding IgnoreInvalidFiles}" Content="Ignore files _with invalid format" ToolTip="Ignore files with content which does not resemble CSV"/>
+                        <CheckBox IsChecked="{Binding IgnoreInvalidFiles}" Content="Ignore files _with an invalid format" ToolTip="Ignore files with content which does not resemble CSV"/>
                         <CheckBox IsChecked="{Binding DoNotLockFiles}" Content="Do not _lock files being read" ToolTip="Allow other processes to modify files being read" Tag="{x:Static this:ConnectionDialog.ConfirmCheck}"/>
                     </StackPanel>
                 </Grid>
@@ -488,14 +488,14 @@
                                  MaxLength="260"
                                  MaxLines="1"
                                  Text="{Binding CsvSeparator}"
-                                 ToolTip="Characters used to separate columns in file. Separator is auto-detected for each file if empty"
+                                 ToolTip="Characters used to separate columns in a file. The separator is auto-detected for each file if empty"
                                  IsEnabled="{Binding IsChecked, ElementName=UseCsvHelperSeparatorAutoDetectionCheckBox, Converter={StaticResource InvertedBooleanConverter}}"/>
 
                         <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
                             <CheckBox Name="UseCsvHelperSeparatorAutoDetectionCheckBox"
                                       IsChecked="{Binding UseCsvHelperSeparatorAutoDetection}"
                                       Content="_Use CsvHelper library separator auto-detection"
-                                      ToolTip="Use CsvHelper library separator auto-detection instead of internal one"/>
+                                      ToolTip="Use CsvHelper library separator auto-detection instead of the internal one"/>
                             <CheckBox IsChecked="{Binding IgnoreBadData}" Content="Ignore b_ad data" ToolTip="Ignore malformed files" Tag="{x:Static this:ConnectionDialog.ConfirmCheck}"/>
                             <!-- ReSharper disable once MarkupAttributeTypo -->
                             <CheckBox IsChecked="{Binding IgnoreBlankLines}" Content="Ignore blan_k lines" ToolTip="Do not process blank lines"/>
@@ -595,7 +595,7 @@
                             <CheckBox
                                 Name="HeaderFormatCheckBox"
                                 IsChecked="{Binding AddHeader}"
-                                Content="_Header detection" ToolTip="Detect or add header"/>
+                                Content="_Header detection" ToolTip="Detect or add a header"/>
                         </StackPanel>
                         <Grid Grid.Row="8" Grid.Column="1" IsEnabled="{Binding IsChecked, ElementName=HeaderFormatCheckBox}">
                             <Grid.ColumnDefinitions>
@@ -634,9 +634,9 @@
                     </GroupBox.Header>
 
                     <StackPanel Style="{StaticResource GroupStackPanelStyle}">
-                        <CheckBox IsChecked="{Binding IsCacheEnabled}" Content="_Cache data in memory" ToolTip="Cache parsed rows. This cache survives multiple query runs, even when query is changed"/>
+                        <CheckBox IsChecked="{Binding IsCacheEnabled}" Content="_Cache data in memory" ToolTip="Cache parsed rows. This cache survives multiple query runs, even when the query is changed"/>
                         <!-- ReSharper disable once MarkupAttributeTypo -->
-                        <CheckBox IsChecked="{Binding IsStringInternEnabled}" Content="I_ntern strings" ToolTip="Intern strings. Significantly reduce memory consumption when CSV contains repeatable values"/>
+                        <CheckBox IsChecked="{Binding IsStringInternEnabled}" Content="I_ntern strings" ToolTip="Intern strings. Significantly reduce memory consumption when CSV contains repeated values"/>
                         <CheckBox IsChecked="{Binding UseStringComparerForStringIntern}"
                                   IsEnabled="{Binding IsStringInternEnabled}"
                                   Content="{Binding ElementName=StringComparisonComboBox, Path=SelectedValue}"
@@ -661,11 +661,11 @@
                     <StackPanel Style="{StaticResource GroupStackPanelStyle}">
                         <CheckBox IsChecked="{Binding UseRecordType}" Visibility="{x:Static this:ConnectionDialog.NetCoreOnlyVisibility}" Content="Use record t_ype" ToolTip="Generate records instead of classes"/>
                         <!-- ReSharper disable once MarkupAttributeTypo -->
-                        <CheckBox IsChecked="{Binding UseSingleClassForSameFiles}" Content="G_enerate single type for similar files" ToolTip="Single type generation allows to join similar files and query over them. Relations support is limited"/>
+                        <CheckBox IsChecked="{Binding UseSingleClassForSameFiles}" Content="G_enerate a single type for similar files" ToolTip="Single type generation allows you to join similar files and query over them. Relations support is limited"/>
                         <CheckBox IsChecked="{Binding ShowSameFilesNonGrouped}"
                                   IsEnabled="{Binding UseSingleClassForSameFiles}"
                                   Content="Also show similar files non-grouped"
-                                  ToolTip="Show similar files non-grouped in addition to similar files groups"
+                                  ToolTip="Show similar files non-grouped in addition to groups of similar files"
                                   Style="{StaticResource DependentCheckBoxStyle}"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -700,7 +700,7 @@
                             <ComboBox Grid.Column="1"
                                       Name="StringComparisonComboBox"
                                       Style="{StaticResource EnumComboBoxStyle}"
-                                      ToolTip="String comparison for Equals and GetHashCode methods"
+                                      ToolTip="String comparison for the Equals and GetHashCode methods"
                                       Margin="0 2 0 0"
                                       SelectedValue="{Binding Path=StringComparison}"
                                       ItemsSource="{Binding Source={StaticResource StringComparisonData}}"/>
@@ -726,11 +726,11 @@
                     </GroupBox.Header>
 
                     <StackPanel Style="{StaticResource GroupStackPanelStyle}">
-                        <CheckBox IsChecked="{Binding DetectRelations}" Content="Detect _relations" ToolTip="Detect relations between CSV files/tables (based on files and column names)"/>
+                        <CheckBox IsChecked="{Binding DetectRelations}" Content="Detect _relations" ToolTip="Detect relations between CSV files/tables (based on file and column names)"/>
                         <CheckBox IsChecked="{Binding HideRelationsFromDump}"
                                   IsEnabled="{Binding DetectRelations}"
                                   Content="Hide relations from Dump()"
-                                  ToolTip="LINQPad will not show relations content when Dump()ed. This prevents from loading too many data"
+                                  ToolTip="LINQPad will not show the content of relations when Dump()ed. This prevents loading too much data"
                                   Style="{StaticResource DependentCheckBoxStyle}"/>
                     </StackPanel>
                 </GroupBox>
@@ -751,7 +751,7 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Style="{StaticResource CheckBoxStackPanelStyle}">
                         <!-- ReSharper disable once MarkupAttributeTypo -->
-                        <CheckBox IsChecked="{Binding Persist}" Content="Remember this c_onnection" ToolTip="Connection will be available on next run"/>
+                        <CheckBox IsChecked="{Binding Persist}" Content="Remember this c_onnection" ToolTip="The connection will be available on the next run"/>
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Style="{StaticResource CheckBoxStackPanelStyle}">

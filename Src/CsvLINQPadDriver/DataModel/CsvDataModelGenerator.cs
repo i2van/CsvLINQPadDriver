@@ -116,7 +116,7 @@ internal sealed class CsvDataModelGenerator
                         allowSkipLeadingRows,
                         skipLeadingRowsCount))
                 {
-                    exceptions.Add(file, "has invalid CSV format");
+                    exceptions.Add(file, "has an invalid CSV format");
                     continue;
                 }
 
@@ -218,7 +218,7 @@ internal sealed class CsvDataModelGenerator
             var name = item.CodeName!;
             if (names.Contains(name))
             {
-                // Get first unique name.
+                // Get the first unique name.
                 name = Enumerable.Range(1, int.MaxValue)
                     .Select(static i => i.ToString(CultureInfo.InvariantCulture))
                     .Select(s => $"{name}_{s}") // 1, 2, 3, 4...
@@ -268,7 +268,7 @@ internal sealed class CsvDataModelGenerator
 
     private static void DetectRelations(CsvDatabase csvDatabase)
     {
-        // Limit maximum relations count.
+        // Limit the maximum number of relations.
         var csvTables = csvDatabase.Tables;
         var maximumRelationsCount = csvTables.Count * csvTables.Count;
 
@@ -301,7 +301,7 @@ internal sealed class CsvDataModelGenerator
         var relations = from relation in
             (
                 from csvTableColumn in csvTableColumns.Take(maximumRelationsCount)
-                // Add reverse direction.
+                // Add the reverse direction.
                 select new[] { csvTableColumn, (csvTable1: csvTableColumn.csvTable2, csvColumn1: csvTableColumn.csvColumn2, csvTable2: csvTableColumn.csvTable1, csvColumn2: csvTableColumn.csvColumn1) }
             ).SelectMany(static relation => relation).Distinct()
             select new CsvRelation(relation.csvTable1, relation.csvTable2, relation.csvColumn1, relation.csvColumn2)
@@ -309,7 +309,7 @@ internal sealed class CsvDataModelGenerator
                 CodeName = relation.csvTable2.CodeName
             };
 
-        // Add relations to DB structure.
+        // Add relations to the DB structure.
         foreach (var relationsGroup in relations.GroupBy(static r => r.SourceTable))
         {
             foreach (var relation in relationsGroup)

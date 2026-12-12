@@ -68,17 +68,17 @@ internal partial class ConnectionDialog
         var mask = fileType.GetMask();
         var recursiveMask = fileType.GetMask(true);
 
-        var wildcardsToolTip = $"Type one file/folder per line. Wildcards ? and * are supported; {recursiveMask} searches in folder and its sub-folders";
+        var wildcardsToolTip = $"Type one file/folder per line. Wildcards ? and * are supported; {recursiveMask} searches in the folder and its sub-folders";
 
         FilesInstructionsTextBox.Text = GetInstructions().Select(static str => $"{inlineComment} {str}.").JoinNewLine();
         FilesTextBox.ToolTip = $"{_originalFilesTextBoxToolTip ??= FilesTextBox.ToolTip} or {char.ToLower(wildcardsToolTip[0])}{wildcardsToolTip[1..]}".Replace(". ", Environment.NewLine);
 
         IEnumerable<string> GetInstructions()
         {
-            yield return "Drag&drop here (from add files/folder dialogs as well). Ctrl adds files. Alt toggles * and ** masks";
+            yield return "Drag and drop here (from the Add Files and Add Folders dialogs as well). Ctrl adds files. Alt toggles the * and ** masks";
             yield return wildcardsToolTip;
-            yield return $"{((KeyGesture)ApplicationCommands.Paste.InputGestures[0]).DisplayString} ({PasteFoldersWithSubfoldersCommand.InputGestureText}) pastes from clipboard, appends {mask} ({recursiveMask}) to folders";
-            yield return $"{PasteFromClipboardFoldersAndProceedCommand.InputGestureText} ({PasteFromClipboardFoldersWithSubfoldersAndProceedCommand.InputGestureText}) clears, pastes from clipboard, appends {mask} ({recursiveMask}) to folders and proceeds";
+            yield return $"{((KeyGesture)ApplicationCommands.Paste.InputGestures[0]).DisplayString} ({PasteFoldersWithSubfoldersCommand.InputGestureText}) pastes from the clipboard and appends {mask} ({recursiveMask}) to folders";
+            yield return $"{PasteFromClipboardFoldersAndProceedCommand.InputGestureText} ({PasteFromClipboardFoldersWithSubfoldersAndProceedCommand.InputGestureText}) clears, pastes from the clipboard, appends {mask} ({recursiveMask}) to folders and proceeds";
             yield return $"Use '{inlineComment}' to comment a line";
         }
     }
@@ -110,7 +110,7 @@ internal partial class ConnectionDialog
                 this.ShowYesNoDialog(
                     $"{instructionText} found",
                     $"Would you like to correct {invalidFilePaths.Pluralize("it", "them")}?",
-                    "Go back and correct. Only absolute and network paths are supported",
+                    "Go back and correct the paths. Only absolute and network paths are supported",
                     "Proceed as is",
                     instructionText.ToLowerInvariant(),
                     invalidFilePaths.JoinNewLine(),

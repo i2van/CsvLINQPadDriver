@@ -9,12 +9,12 @@ namespace CsvLINQPadDriver;
 public interface ICsvDataContextDriverProperties
 {
     /// <summary>
-    /// The data is the production one.
+    /// The data is production data.
     /// </summary>
     bool IsProduction { get; set; }
 
     /// <summary>
-    /// The connection is the persistent one.
+    /// The connection is persistent.
     /// </summary>
     bool Persist { get; set; }
 
@@ -29,12 +29,12 @@ public interface ICsvDataContextDriverProperties
     FileType FileType { get; set; }
 
     /// <summary>
-    /// The files order.
+    /// The file order.
     /// </summary>
     FilesOrderBy FilesOrderBy { get; set; }
 
     /// <summary>
-    /// The encoding for the files without BOM.
+    /// The encoding for files without a BOM.
     /// </summary>
     NoBomEncoding NoBomEncoding { get; set; }
 
@@ -154,7 +154,7 @@ public interface ICsvDataContextDriverProperties
     CsvModeOptions CsvMode { get; set; }
 
     /// <summary>
-    /// The spaces trimming method.
+    /// The space trimming method.
     /// </summary>
     WhitespaceTrimOptions WhitespaceTrimOptions { get; set; }
 
@@ -174,17 +174,17 @@ public interface ICsvDataContextDriverProperties
     TableNameFormat TableNameFormat { get; set; }
 
     /// <summary>
-    /// Indicates that the records should be created instead of the classes.
+    /// Indicates that records should be created instead of classes.
     /// </summary>
     bool UseRecordType { get; set; }
 
     /// <summary>
-    /// Indicates that the single class should be generated for the similar CSV files.
+    /// Indicates that a single class should be generated for similar CSV files.
     /// </summary>
     bool UseSingleClassForSameFiles { get; set; }
 
     /// <summary>
-    /// Indicates that the similar files should be shown non-grouped in addition to the similar files groups.
+    /// Indicates that similar files should be shown non-grouped in addition to groups of similar files.
     /// </summary>
     bool ShowSameFilesNonGrouped { get; set; }
 
@@ -194,16 +194,16 @@ public interface ICsvDataContextDriverProperties
     StringComparison StringComparison { get; set; }
 
     /// <summary>
-    /// Indicates that relations based on the files and the column names between the CSV files should be detected and created.
+    /// Indicates that relations between CSV files based on file and column names should be detected and created.
     /// </summary>
     bool DetectRelations { get; set; }
 
     /// <summary>
-    /// Indicates that the LINQPad should not show the relations content in .Dump()
+    /// Indicates that LINQPad should not show the content of relations in .Dump().
     /// </summary>
     /// <remarks>
-    /// Prevents from loading too many data.
-    /// </remarks>>
+    /// Prevents loading too much data.
+    /// </remarks>
     bool HideRelationsFromDump { get; set; }
 
     /// <summary>
@@ -217,12 +217,12 @@ public interface ICsvDataContextDriverProperties
     bool ValidateFilePaths { get; set; }
 
     /// <summary>
-    /// Indicates that the beginning of every file should be scanned and the suspicious files with the format not similar to CSV should be ignored.
+    /// Indicates that the beginning of every file should be scanned and suspicious files with a format not similar to CSV should be ignored.
     /// </summary>
     bool IgnoreInvalidFiles { get; set; }
 
     /// <summary>
-    /// Indicates that the other processes can modify the files being read.
+    /// Indicates that other processes can modify the files being read.
     /// </summary>
     bool DoNotLockFiles { get; set; }
 
@@ -231,12 +231,12 @@ public interface ICsvDataContextDriverProperties
     /// </summary>
     /// <remarks>
     /// <b>May significantly reduce</b> memory consumption, especially when values in CSV are repeated many times; <b>may significantly increase</b> memory usage otherwise.
-    /// Custom per context interning is used.
-    /// </remarks>>
+    /// Custom per-context interning is used.
+    /// </remarks>
     bool IsStringInternEnabled { get; set; }
 
     /// <summary>
-    /// Indicates that the strings interning uses the generation string comparer.
+    /// Indicates that string interning uses the generation string comparer.
     /// </summary>
     bool UseStringComparerForStringIntern { get; set; }
 
@@ -245,12 +245,12 @@ public interface ICsvDataContextDriverProperties
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Cache survives multiple query runs, even when query is changed.
-    /// Cache is cleared as soon as LINQPad clears Application Domain of query.
+    /// The cache survives multiple query runs, even when the query is changed.
+    /// The cache is cleared as soon as LINQPad clears the Application Domain of the query.
     /// <b>May significantly increase</b> memory usage.
     /// </para>
     /// <para>
-    /// When disabled multiple enumerations of file content results in multiple reads and parsing of file.
+    /// When caching is disabled, multiple enumerations of file content result in multiple reads and parsing of the file.
     /// Can be significantly slower for complex queries.
     /// <b>Significantly reduces</b> memory usage. Useful when reading very large files.
     /// </para>

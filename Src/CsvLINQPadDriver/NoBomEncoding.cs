@@ -27,10 +27,10 @@ public enum NoBomEncoding
     [Description("ASCII｜20127")]
     ASCII,
 
-    [Description("System сode page")]
+    [Description("System code page")]
     SystemCodePage,
 
-    [Description("User сode page")]
+    [Description("User code page")]
     UserCodePage,
 
     [Description("Arabic (ASMO 708)｜708")]

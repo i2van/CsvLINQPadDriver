@@ -86,8 +86,8 @@ public static partial class StringExtensions
 
         if (s.Length < 5 || openBracket == -1 || semicolon == -1 || closeBracket == -1 || openBracket > semicolon || openBracket > closeBracket || semicolon > closeBracket)
         {
-            // We need at least 5 characters for `<0;0>`
-            // We also expect a to find an open bracket, a semicolon, and a closing bracket in that order
+            // We need at least 5 characters for `<0;0>`.
+            // We also expect to find an open bracket, a semicolon, and a closing bracket in that order.
 
             result = default;
             return false;
@@ -105,7 +105,7 @@ public static partial class StringExtensions
             )
         ))
         {
-            // The opening bracket wasn't the first and we either didn't allow leading whitespace
+            // The opening bracket wasn't the first, and we either didn't allow leading whitespace
             // or one of the leading characters wasn't whitespace at all.
 
             result = default;
@@ -127,8 +127,8 @@ public static partial class StringExtensions
 
         if (char.IsWhiteSpace(s[semicolon + 1]))
         {
-            // We allow a single whitespace after the semicolon regardless of style, this is so that
-            // the output of `ToString` can be correctly parsed by default and values will roundtrip.
+            // We allow a single whitespace character after the semicolon regardless of style. This is so that
+            // the output of `ToString` can be correctly parsed by default and values will round-trip.
             semicolon += 1;
         }
 
@@ -157,7 +157,7 @@ public static partial class StringExtensions
             )
         ))
         {
-            // The closing bracket wasn't the last and we either didn't allow trailing whitespace
+            // The closing bracket wasn't the last, and we either didn't allow trailing whitespace
             // or one of the trailing characters wasn't whitespace at all.
 
             result = default;
@@ -169,7 +169,7 @@ public static partial class StringExtensions
 
         static void ValidateParseStyleFloatingPoint(NumberStyles style)
         {
-            // Check for undefined flags or hex number
+            // Check for undefined flags or a hex number.
             if ((style & (InvalidNumberStyles | NumberStyles.AllowHexSpecifier)) != 0)
             {
                 if ((style & InvalidNumberStyles) != 0)
@@ -177,7 +177,7 @@ public static partial class StringExtensions
                     throw new ArgumentException("An undefined NumberStyles value is being used.", nameof(style));
                 }
 
-                throw new ArgumentException("The number style AllowHexSpecifier is not supported on floating point data types.");
+                throw new ArgumentException("The number style AllowHexSpecifier is not supported on floating-point data types.");
             }
         }
     }
