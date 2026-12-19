@@ -43,6 +43,8 @@ if exist %folder%\Microsoft.Bcl.*.dll set additional=^
 %folder%\Microsoft.WindowsAPICodePack.dll ^
 %folder%\Microsoft.WindowsAPICodePack.Shell.dll ^
 %folder%\System.Buffers.dll ^
+%folder%\System.Collections.Immutable.dll ^
+%folder%\System.ComponentModel.Annotations.dll ^
 %folder%\System.Memory.dll ^
 %folder%\System.Numerics.Vectors.dll ^
 %folder%\System.Runtime.CompilerServices.Unsafe.dll ^
